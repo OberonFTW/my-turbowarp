@@ -5,6 +5,7 @@ import {connect} from 'react-redux';
 import ReactModal from 'react-modal';
 import VM from 'scratch-vm';
 import {injectIntl, intlShape} from 'react-intl';
+import installDevPadBridge from '../lib/devpad-bridge.js';
 
 import ErrorBoundaryHOC from '../lib/error-boundary-hoc.jsx';
 import ProjectLoadErrorComponent, {
@@ -62,6 +63,7 @@ class GUI extends React.Component {
         this.props.onStorageInit(storage);
         this.props.onVmInit(this.props.vm);
         setProjectIdMetadata(this.props.projectId);
+        installDevPadBridge(this.props.vm);
     }
     componentDidUpdate (prevProps) {
         if (this.props.projectId !== prevProps.projectId) {
