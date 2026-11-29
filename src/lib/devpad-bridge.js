@@ -9,7 +9,9 @@ export default function installDevPadBridge (vm) {
         if (e.source !== window.parent) return;
         const d = e.data;
         if (!d || d.type !== 'devpad-scratch') return;
-        if (d.cmd === 'load') {
+        if (d.cmd === 'hello') {
+            post({event: 'ready'});
+        } else if (d.cmd === 'load') {
             quiet = true;
             try { await vm.loadProject(d.data); } catch (err) { post({event: 'error', message: String(err && err.message || err)}); }
             setTimeout(() => { quiet = false; }, 600);
